@@ -1,0 +1,93 @@
+{
+  "title": "Saar Identity Worker (PuLID-Flux)",
+  "description": "Image-to-image identity-preserving generation. Injects the real face (InsightFace embedding) via PuLID-Flux so the scene/outfit/pose can change while the face stays recognizable. Used by Saar for ref_identity (image-attachment) keyframes.",
+  "type": "serverless",
+  "category": "image",
+  "config": {
+    "runsOn": "GPU",
+    "gpuCount": 1,
+    "gpuIds": "ADA_24,AMPERE_48,ADA_48_PRO,AMPERE_80,ADA_80_PRO",
+    "allowedCudaVersions": [
+      "12.8",
+      "12.7",
+      "12.6",
+      "12.5",
+      "12.4"
+    ],
+    "containerDiskInGb": 30,
+    "env": [
+      {
+        "key": "R2_ENDPOINT_URL",
+        "input": {
+          "name": "R2 Endpoint URL",
+          "type": "string",
+          "description": "Cloudflare R2 S3 endpoint, e.g. https://<account>.r2.cloudflarestorage.com",
+          "default": ""
+        }
+      },
+      {
+        "key": "R2_ACCESS_KEY_ID",
+        "input": {
+          "name": "R2 Access Key ID",
+          "type": "string",
+          "description": "R2 access key id (same bucket the rest of Saar uses)",
+          "default": ""
+        }
+      },
+      {
+        "key": "R2_SECRET_ACCESS_KEY",
+        "input": {
+          "name": "R2 Secret Access Key",
+          "type": "string",
+          "description": "R2 secret access key",
+          "default": ""
+        }
+      },
+      {
+        "key": "R2_BUCKET_NAME",
+        "input": {
+          "name": "R2 Bucket Name",
+          "type": "string",
+          "description": "Bucket where generated keyframes are uploaded",
+          "default": "saar-media"
+        }
+      },
+      {
+        "key": "R2_PUBLIC_URL",
+        "input": {
+          "name": "R2 Public URL",
+          "type": "string",
+          "description": "Public base URL for the bucket, e.g. https://pub-xxxx.r2.dev",
+          "default": ""
+        }
+      },
+      {
+        "key": "IDENTITY_FLUX_CKPT",
+        "input": {
+          "name": "Flux checkpoint filename",
+          "type": "string",
+          "description": "All-in-one fp8 checkpoint baked into the image (override only if you rebake a different file)",
+          "default": "flux1-dev-fp8.safetensors"
+        }
+      },
+      {
+        "key": "IDENTITY_PULID_FILE",
+        "input": {
+          "name": "PuLID-Flux weights filename",
+          "type": "string",
+          "description": "PuLID-Flux weights baked into the image",
+          "default": "pulid_flux_v0.9.1.safetensors"
+        }
+      },
+      {
+        "key": "IDENTITY_INSIGHTFACE_PROVIDER",
+        "input": {
+          "name": "InsightFace provider",
+          "type": "string",
+          "description": "Execution provider for InsightFace (CUDA recommended on GPU)",
+          "default": "CUDA"
+        }
+      }
+    ]
+  }
+}

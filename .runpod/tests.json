@@ -1,0 +1,35 @@
+{
+  "tests": [
+    {
+      "name": "identity_smoke",
+      "input": {
+        "prompt": "the person standing in a sunlit park, candid photo, photorealistic, sharp focus",
+        "reference_image_url": "https://raw.githubusercontent.com/deepinsight/insightface/master/python-package/insightface/data/images/Tom_Hanks_54745.png",
+        "identity_weight": 0.9,
+        "strength": 0.0,
+        "steps": 20,
+        "guidance_scale": 3.5,
+        "aspect_ratio": "1:1",
+        "seed": 42,
+        "verify": false,
+        "max_retries": 0
+      },
+      "timeout": 420000
+    }
+  ],
+  "config": {
+    "gpuTypeIds": [
+      "NVIDIA GeForce RTX 4090",
+      "NVIDIA RTX A6000",
+      "NVIDIA A100 80GB PCIe"
+    ],
+    "gpuCount": 1,
+    "allowedCudaVersions": [
+      "12.8",
+      "12.7",
+      "12.6",
+      "12.5",
+      "12.4"
+    ]
+  }
+}
