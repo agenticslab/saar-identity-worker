@@ -14,7 +14,7 @@
       "12.5",
       "12.4"
     ],
-    "containerDiskInGb": 30,
+    "containerDiskInGb": 50,
     "env": [
       {
         "key": "R2_ENDPOINT_URL",

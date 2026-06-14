@@ -46,15 +46,17 @@ RUN pip install \
 # ============================================================
 # BAKE MODELS INTO THE IMAGE (no network volume)
 # ============================================================
-# 1. Flux all-in-one fp8 checkpoint (UNet + CLIP-L + T5 + VAE), non-gated mirror.
+# 1. Flux all-in-one fp8 checkpoint (~12 GB). wget is more reliable than huggingface-cli for large files.
 RUN mkdir -p ${COMFYUI_PATH}/models/checkpoints && \
-    huggingface-cli download Comfy-Org/flux1-dev flux1-dev-fp8.safetensors \
-        --local-dir ${COMFYUI_PATH}/models/checkpoints
+    wget -q --show-progress --tries=3 --timeout=600 \
+        -O ${COMFYUI_PATH}/models/checkpoints/flux1-dev-fp8.safetensors \
+        "https://huggingface.co/Comfy-Org/flux1-dev/resolve/main/flux1-dev-fp8.safetensors"
 
 # 2. PuLID-Flux weights.
 RUN mkdir -p ${COMFYUI_PATH}/models/pulid && \
-    huggingface-cli download guozinan/PuLID pulid_flux_v0.9.1.safetensors \
-        --local-dir ${COMFYUI_PATH}/models/pulid
+    wget -q --show-progress --tries=3 --timeout=300 \
+        -O ${COMFYUI_PATH}/models/pulid/pulid_flux_v0.9.1.safetensors \
+        "https://huggingface.co/guozinan/PuLID/resolve/main/pulid_flux_v0.9.1.safetensors"
 
 # 3. InsightFace antelopev2 pack (used by PuLID node AND ArcFace verify).
 RUN mkdir -p ${COMFYUI_PATH}/models/insightface/models && \
